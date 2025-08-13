@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaTeX Physics Exam Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- MathLive CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/mathlive/dist/mathlive-static.css">
+    
+    <!-- MathJax for better preview rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                packages: {'[+]': ['mhchem']} // Add mhchem package for chemistry
+            },
+            loader: {
+                load: ['[tex]/mhchem'] // Load the mhchem extension
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 LaTeX Physics Exam Converter</h1>
+            <p>Load and edit LaTeX files from your GCP bucket with interactive math rendering</p>
+        </header>
+
+        <main>
+            <!-- File Input Section -->
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="bucketName">GCP Bucket Name:</label>
+                    <input type="text" id="bucketName" placeholder="your-bucket-name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="fileName">File Path:</label>
+                    <input type="text" id="fileName" placeholder="path/to/your/file.tex" required>
+                </div>
+                
+                <button id="loadFileBtn" class="btn btn-primary">
+                    <span class="btn-text">Load LaTeX File</span>
+                    <span class="loader" style="display: none;"></span>
+                </button>
+            </section>
+
+            <!-- Status Messages -->
+            <div id="statusMessage" class="status-message" style="display: none;"></div>
+
+            <!-- Editor Section -->
+            <section class="editor-section" style="display: none;">
+                <div class="editor-header">
+                    <h2>📄 <span id="currentFileName">Document</span></h2>
+                    <div class="editor-controls">
+                        <button id="saveBtn" class="btn btn-secondary">Save Changes</button>
+                        <button id="exportBtn" class="btn btn-outline">Export LaTeX</button>
+                        <button id="debugBtn" class="btn btn-outline btn-small">Debug Info</button>
+                    </div>
+                </div>
+
+                <!-- Raw LaTeX View (collapsible) -->
+                <div class="latex-raw-section">
+                    <button id="toggleRawBtn" class="btn btn-outline btn-small">
+                        <span>Show Raw LaTeX</span>
+                        <span class="toggle-icon">▼</span>
+                    </button>
+                    <div id="rawLatexContainer" class="raw-latex-container" style="display: none;">
+                        <textarea id="rawLatexEditor" placeholder="Raw LaTeX content will appear here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- MathLive Editor -->
+                <div class="mathlive-section">
+                    <h3>✏️ Interactive Math Editor</h3>
+                    <div id="mathEditor" class="math-editor-container">
+                        <!-- MathLive fields will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Rendered Preview -->
+                <div class="preview-section">
+                    <h3>👁️ Rendered Preview</h3>
+                    <div id="renderedPreview" class="rendered-preview">
+                        <!-- Rendered content will appear here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with MathLive • Physics Exam Script Converter</p>
+        </footer>
+    </div>
+
+    <!-- MathLive JavaScript -->
+    <script src="https://unpkg.com/mathlive"></script>
+    <script src="app.js"></script>
+</body>
+</html>
